@@ -111,16 +111,72 @@ export default function Home() {
   /* ================= NOT LOGGED ================= */
   if (!user) {
     return (
-      <div className="flex h-screen flex-col items-center justify-center bg-gray-100">
-        <h1 className="text-4xl font-bold mb-8">
-          Welcome to Tars Chat
-        </h1>
+      <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-slate-50 font-sans">
 
-        <SignInButton mode="modal">
-          <button className="bg-blue-600 text-white px-6 py-3 rounded-lg cursor-pointer hover:bg-blue-700 transition text-lg font-medium">
-            Sign In to Chat
-          </button>
-        </SignInButton>
+        {/* Decorative Background Blurs */}
+        <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-blue-200 blur-3xl opacity-40 animate-pulse" />
+        <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-indigo-200 blur-3xl opacity-40" />
+
+        {/* Main Content Container */}
+        <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-3xl mx-auto">
+
+          {/* App Logo/Icon */}
+          <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 shadow-xl shadow-blue-500/30">
+            <svg className="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+          </div>
+
+          {/* Typography */}
+          <h1 className="mb-4 text-5xl font-extrabold tracking-tight text-slate-900 sm:text-6xl">
+            Welcome to <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Tars Chat</span>
+          </h1>
+          <p className="mb-10 text-lg text-slate-600 sm:text-xl max-w-lg">
+            Connect instantly, collaborate seamlessly. Join the conversation and experience real-time messaging with your team and friends.
+          </p>
+
+          {/* Call to Action Button */}
+          <SignInButton mode="modal">
+            <button className="group relative inline-flex items-center justify-center gap-3 rounded-full bg-slate-900 px-8 py-4 text-base font-semibold text-white transition-all duration-200 hover:bg-slate-800 hover:shadow-xl hover:shadow-slate-900/20 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2 cursor-pointer">
+              Sign In to Get Started
+              <svg className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </SignInButton>
+
+          {/* App Feature Highlights */}
+          <div className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-3 border-t border-slate-200 pt-10 w-full">
+
+            {/* Feature 1 */}
+            <div className="flex flex-col items-center">
+              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+              </div>
+              <h3 className="text-base font-semibold text-slate-900">Lightning Fast</h3>
+              <p className="text-sm text-slate-500 mt-1">Real-time sync across devices.</p>
+            </div>
+
+            {/* Feature 2 */}
+            <div className="flex flex-col items-center">
+              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-green-600">
+                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+              </div>
+              <h3 className="text-base font-semibold text-slate-900">Secure & Private</h3>
+              <p className="text-sm text-slate-500 mt-1">Your conversations are protected.</p>
+            </div>
+
+            {/* Feature 3 */}
+            <div className="flex flex-col items-center">
+              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-purple-100 text-purple-600">
+                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+              </div>
+              <h3 className="text-base font-semibold text-slate-900">Team Ready</h3>
+              <p className="text-sm text-slate-500 mt-1">Built for communities and squads.</p>
+            </div>
+
+          </div>
+        </div>
       </div>
     );
   }
@@ -131,6 +187,29 @@ export default function Home() {
       u.clerkId !== user.id &&
       u.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
+
+  /* ================= HELPERS ================= */
+  const getGroupMemberNames = (participantIds: string[], maxNames = 3) => {
+    if (!participantIds || !otherUsers) return "";
+
+    // 1. Map all IDs to their respective names
+    const allNames = participantIds.map((id) => {
+      if (id === user.id) return "You";
+      const foundUser = otherUsers.find((u) => u.clerkId === id);
+      return foundUser ? foundUser.name : "Unknown User";
+    });
+
+    // 2. If the group is small, just show everyone
+    if (allNames.length <= maxNames) {
+      return allNames.join(", ");
+    }
+
+    // 3. If the group is large, slice the array and calculate the leftovers
+    const visibleNames = allNames.slice(0, maxNames).join(", ");
+    const remainingCount = allNames.length - maxNames;
+
+    return `${visibleNames} and ${remainingCount} others`;
+  };
 
   /* ================= UI ================= */
   return (
@@ -221,10 +300,14 @@ export default function Home() {
                     </svg>
                   </div>
 
-                  {/* Group Name */}
-                  <div className="flex-1">
-                    <p className="font-semibold text-gray-900">{group.groupName}</p>
-                    <p className="text-xs text-gray-500">{group.participants?.length} members</p>
+                  {/* Group Name & Members */}
+                  <div className="flex-1 min-w-0"> {/* min-w-0 ensures truncation works */}
+                    <p className="font-semibold text-gray-900 truncate">
+                      {group.groupName}
+                    </p>
+                    <p className="text-xs text-gray-500 truncate pr-2">
+                      {getGroupMemberNames(group.participants)}
+                    </p>
                   </div>
 
                   {/* NEW: Group Unread Badge (Red Alert) */}
