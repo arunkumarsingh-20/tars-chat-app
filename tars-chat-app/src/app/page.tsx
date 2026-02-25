@@ -117,7 +117,7 @@ export default function Home() {
         </h1>
 
         <SignInButton mode="modal">
-          <button className="bg-blue-600 text-white px-6 py-3 rounded-lg">
+          <button className="bg-blue-600 text-white px-6 py-3 rounded-lg cursor-pointer hover:bg-blue-700 transition text-lg font-medium">
             Sign In to Chat
           </button>
         </SignInButton>
